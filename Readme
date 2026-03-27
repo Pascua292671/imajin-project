@@ -1,0 +1,19 @@
+# Imajin Frontend
+
+Frontend for the Imajin capstone project.
+
+## Tech Stack
+- Next.js
+- TypeScript
+- Tailwind CSS
+
+## Features
+- Role-based dashboards
+- Event browsing
+- Ticket purchase flow UI
+- Organizer event management
+
+## Run locally
+```bash
+npm install
+npm run dev
