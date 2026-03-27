@@ -1,0 +1,96 @@
+"use client";
+
+import Link from "next/link";
+import { MapPin, Music2, Phone, ArrowUpRight } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+
+type Artist = {
+  id: number;
+  Full_name?: string;
+  Stage_name?: string;
+  username: string;
+  Contact_no?: string;
+  city?: string;
+  barangay?: string;
+  genre?: string;
+  talent_fee?: string | number;
+  bio?: string;
+  profile_image_url?: string;
+};
+
+export function ArtistCard({ artist }: { artist: Artist }) {
+  const displayName = artist.Stage_name || artist.Full_name || artist.username;
+  const location = [artist.barangay, artist.city].filter(Boolean).join(", ");
+
+  return (
+    <Card className="overflow-hidden rounded-[24px] border-white/10 bg-[#0b0b0b] text-white">
+      <CardContent className="p-0">
+        <div className="h-20 bg-gradient-to-r from-white/[0.08] to-white/[0.02]" />
+        <div className="-mt-10 p-5">
+          <div className="flex items-start gap-4">
+            {artist.profile_image_url ? (
+              <img
+                src={artist.profile_image_url}
+                alt={displayName}
+                className="h-20 w-20 rounded-full border-4 border-black object-cover"
+              />
+            ) : (
+              <div className="h-20 w-20 rounded-full border-4 border-black bg-white/10" />
+            )}
+
+            <div className="min-w-0 flex-1">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="truncate text-lg font-semibold">{displayName}</h3>
+                  <p className="text-sm text-white/55">@{artist.username}</p>
+                </div>
+
+                <Link
+                  href={`/artist/${artist.username}`}
+                  className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-white transition hover:bg-white/[0.08]"
+                >
+                  View
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
+
+              <div className="mt-4 grid gap-3">
+                <InfoRow icon={<Music2 className="h-4 w-4" />} text={artist.genre || "Genre not set"} />
+                <InfoRow icon={<MapPin className="h-4 w-4" />} text={location || "Location not set"} />
+                <InfoRow icon={<Phone className="h-4 w-4" />} text={artist.Contact_no || "Phone not set"} />
+              </div>
+
+              <p className="mt-4 line-clamp-3 text-sm leading-6 text-white/65">
+                {artist.bio || "No bio added yet."}
+              </p>
+
+              <div className="mt-4 rounded-2xl border border-white/10 bg-black/30 px-4 py-3">
+                <p className="text-[11px] uppercase tracking-[0.25em] text-white/40">
+                  Talent Fee
+                </p>
+                <p className="mt-1 text-lg font-semibold">
+                  {artist.talent_fee ? `₱${artist.talent_fee}` : "Not set"}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function InfoRow({
+  icon,
+  text,
+}: {
+  icon: React.ReactNode;
+  text: string;
+}) {
+  return (
+    <div className="flex items-center gap-2 text-sm text-white/65">
+      <span className="text-white/45">{icon}</span>
+      <span>{text}</span>
+    </div>
+  );
+}
